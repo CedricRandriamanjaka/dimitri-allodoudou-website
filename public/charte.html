@@ -12,7 +12,7 @@
 body{margin:0;font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
 main{width:min(960px,calc(100% - 40px));margin:0 auto;padding:56px 0 80px}
 header{display:flex;align-items:center;gap:16px;padding-bottom:28px;border-bottom:1px solid var(--line)}
-header img{width:72px;height:72px;padding:10px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(255,95,109,.25)}
+header img{width:72px;height:72px;object-fit:contain}
 header .name{font-size:30px;font-weight:800;color:var(--p);letter-spacing:-.02em;line-height:1}
 header .doc{color:var(--muted);font-size:14px;margin-top:4px}
 h1{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:40px 0 8px}
@@ -27,7 +27,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--muted)}
 .logo-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .logo-tile{display:grid;place-items:center;width:150px;height:150px;border-radius:16px;border:1px solid #f1e7df}
-.logo-tile img{width:96px;height:96px;padding:12px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(255,95,109,.25)}
+.logo-tile img{width:96px;height:96px;object-fit:contain}
 .logo-tile.dark{background:var(--cta);border-color:var(--cta)}
 .logo-tile.grad{background:var(--g);border:0}
 .btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--cta);color:#fff;font-weight:700;font-size:15px}
@@ -37,7 +37,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--mute
 .gab{aspect-ratio:4/5;border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .gab.story{aspect-ratio:9/16}
 .gab .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
-.gab .brand img{width:26px;height:26px;padding:3px;border-radius:50%;background:#fff}
+.gab .brand img{width:26px;height:26px;object-fit:contain}
 .gab h3{margin:0;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
 .gab small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
 .g1{background:var(--g);color:#fff}
@@ -73,8 +73,8 @@ figure{margin:0}
   <tr><td>Valeurs</td><td>Discret · Vérifié · Respectueux · 100 % Péi</td></tr>
   <tr><td>Public</td><td>Adultes, à La Réunion. Tutoiement.</td></tr>
   <tr><td>Site</td><td>www.peemente.re</td></tr>
-  <tr><td>Instagram</td><td>instagram.com/peemente.re · @peemente.re</td></tr>
-  <tr><td>Facebook</td><td>facebook.com/peemente.re</td></tr>
+  <tr><td>Instagram</td><td>https://www.instagram.com/peemente.re/</td></tr>
+  <tr><td>Facebook</td><td>https://www.facebook.com/profile.php?id=61597111706468</td></tr>
 </table>
 <p class="legende">Le nom s'écrit en un seul mot. Le point médian « · » sépare les valeurs. La langue des publications est le français.</p>
 
@@ -84,7 +84,7 @@ figure{margin:0}
   <div class="logo-tile dark"><img src="/logo.png" alt=""></div>
   <div class="logo-tile grad"><img src="/logo.png" alt=""></div>
 </div>
-<p class="legende">Fichier : <code>logo.png</code>. Le symbole est posé dans un cercle blanc, avec l'ombre <code>0 6px 18px rgba(255, 95, 109, 0.25)</code>. Fonds autorisés : crème, blanc, graphite, dégradé. Taille minimale : 48 px. Zone libre autour du cercle : la moitié de sa hauteur. Le logo ne se déforme pas, ne change pas de couleur et ne se détourne pas.</p>
+<p class="legende">Fichier : <code>logo.png</code>. Le symbole est utilisé seul, sans pastille ni cercle. Fonds autorisés : crème, blanc, graphite, dégradé. Taille minimale : 48 px. Zone libre : la moitié de sa hauteur. Le logo ne se déforme pas, ne change pas de couleur et ne se détourne pas.</p>
 <p class="legende">Le nom « Peemente » à côté du logo est en Outfit 800, couleur corail <code>#FF5F6D</code>, espacement des lettres −2 %.</p>
 
 <h2><span class="n">03</span>Couleurs</h2>
@@ -97,7 +97,7 @@ figure{margin:0}
   <tr><td><span class="sw" style="background:#fff0e6"></span>Pêche</td><td><code>#FFF0E6</code></td><td>255, 240, 230</td><td>Blocs</td></tr>
   <tr><td><span class="sw" style="background:#fff3ea"></span>Pêche clair</td><td><code>#FFF3EA</code></td><td>255, 243, 234</td><td>Étiquettes</td></tr>
   <tr><td><span class="sw" style="background:#ffb28a"></span>Sable</td><td><code>#FFB28A</code></td><td>255, 178, 138</td><td>Contours</td></tr>
-  <tr><td><span class="sw" style="background:#fff"></span>Blanc</td><td><code>#FFFFFF</code></td><td>255, 255, 255</td><td>Cartes, pastille du logo, texte sur fond sombre</td></tr>
+  <tr><td><span class="sw" style="background:#fff"></span>Blanc</td><td><code>#FFFFFF</code></td><td>255, 255, 255</td><td>Cartes, texte sur fond sombre</td></tr>
   <tr><td><span class="sw" style="background:#222"></span>Graphite</td><td><code>#222222</code></td><td>34, 34, 34</td><td>Boutons et fonds sombres</td></tr>
   <tr><td><span class="sw" style="background:#111"></span>Noir</td><td><code>#111111</code></td><td>17, 17, 17</td><td>Texte</td></tr>
   <tr><td><span class="sw" style="background:rgba(0,0,0,.62)"></span>Gris texte</td><td><code>rgba(0,0,0,0.62)</code></td><td>—</td><td>Texte secondaire</td></tr>
@@ -125,7 +125,7 @@ figure{margin:0}
   <tr><td>Carte</td><td>Bloc pêche</td><td>Fond <code>#FFF0E6</code>, coins de 24 px.</td></tr>
   <tr><td>Photo</td><td>Cadre portrait</td><td>Ratio 4:5, coins de 28 px.</td></tr>
   <tr><td>Coins</td><td>—</td><td>12 px (petits blocs), 16 à 28 px (visuels), pilule pour boutons et étiquettes. Pas d'angle droit.</td></tr>
-  <tr><td>Ombre</td><td>—</td><td>Logo : <code>0 6px 18px rgba(255,95,109,0.25)</code>. Bouton : <code>0 10px 24px rgba(0,0,0,0.18)</code>.</td></tr>
+  <tr><td>Ombre</td><td>—</td><td>Bouton : <code>0 10px 24px rgba(0,0,0,0.18)</code>. Le logo n'a pas d'ombre.</td></tr>
 </table>
 
 <h2><span class="n">06</span>Textes officiels</h2>
@@ -147,7 +147,7 @@ figure{margin:0}
   <tr><td>Publication carrée</td><td>1080 × 1080 px</td><td>60 px sur chaque bord</td></tr>
   <tr><td>Carrousel</td><td>1080 × 1350 px, même format sur chaque visuel</td><td>60 px · le logo reste au même endroit sur chaque visuel</td></tr>
   <tr><td>Story, Reel, TikTok</td><td>1080 × 1920 px (9:16)</td><td>250 px libres en haut et en bas</td></tr>
-  <tr><td>Photo de profil</td><td>320 × 320 px</td><td>Logo centré dans le cercle blanc, fond dégradé</td></tr>
+  <tr><td>Photo de profil</td><td>320 × 320 px</td><td>Logo centré, fond dégradé</td></tr>
   <tr><td>Bannière Facebook</td><td>1640 × 624 px</td><td>Logo et nom au centre</td></tr>
 </table>
 <p class="legende">Export en PNG ou JPG, espace colorimétrique sRGB, 72 ppp. Le logo en superposition reste en PNG.</p>
@@ -179,7 +179,7 @@ figure{margin:0}
   <tr><td>Lumière naturelle, tons chauds, lieux de La Réunion</td><td>Nudité ou image explicite</td></tr>
   <tr><td>Un sujet, un message</td><td>Plusieurs polices, ou une police autre qu'Outfit</td></tr>
   <tr><td>Texte noir sur fond clair, texte blanc sur dégradé ou graphite</td><td>Texte blanc sur crème, ou texte corail sur le dégradé</td></tr>
-  <tr><td>Logo dans sa pastille blanche</td><td>Logo étiré, recoloré, ou sans sa pastille</td></tr>
+  <tr><td>Logo seul, sans cadre</td><td>Logo étiré, recoloré, ou mis dans un cercle</td></tr>
   <tr><td>Couleurs de cette charte uniquement</td><td>Ajout d'une couleur qui n'y figure pas</td></tr>
 </table>
 <p class="legende">Les publications s'adressent à un public majeur. La mention 18+ figure dans la légende. Les visuels restent suggestifs : les plateformes restreignent les contenus explicites.</p>

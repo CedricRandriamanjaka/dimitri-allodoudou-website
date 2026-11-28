@@ -238,7 +238,7 @@ export default function SurveyForm() {
                   <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" />
                 </svg>
               </a>
-              <a href="https://www.facebook.com/peemente.re" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <a href="https://www.facebook.com/profile.php?id=61597111706468" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M14 8h2.5V4.5H14a3.5 3.5 0 0 0-3.5 3.5V10H8v3.5h2.5V21H14v-7.5h2.5L17 10h-3V8.3c0-.2.1-.3.3-.3z" />
                 </svg>
