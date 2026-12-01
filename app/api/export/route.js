@@ -95,14 +95,15 @@ function summary(ws, responses, contacts) {
   }
 }
 
-export async function GET(request) {
+export async function POST(request) {
   const { EXPORT_PASSWORD, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
   if (!EXPORT_PASSWORD || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     return NextResponse.json({ error: "Configuration serveur incomplète." }, { status: 500 });
   }
-  const key = new URL(request.url).searchParams.get("key") || "";
-  if (!crypto.timingSafeEqual(sha(key), sha(EXPORT_PASSWORD))) {
-    return NextResponse.json({ error: "Accès refusé." }, { status: 401 });
+  const { password } = await request.json().catch(() => ({}));
+  if (typeof password !== "string" || !crypto.timingSafeEqual(sha(password), sha(EXPORT_PASSWORD))) {
+    await new Promise((r) => setTimeout(r, 1000)); // ralentit le brute force
+    return NextResponse.json({ error: "Mot de passe incorrect." }, { status: 401 });
   }
 
   try {

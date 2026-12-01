@@ -6,6 +6,7 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/export", "/api/"],
     },
     sitemap: `${siteUrl}/sitemap.xml`,
   };
