@@ -30,7 +30,7 @@ async function fetchAll(supabase, table, columns) {
       .select(columns)
       .order("created_at", { ascending: true })
       .range(from, from + 999);
-    if (error) throw new Error(`${table}:${error.code}`);
+    if (error) throw new Error(`${table}: ${error.code ?? ""} ${error.message}`);
     rows.push(...data);
     if (data.length < 1000) return rows;
   }
@@ -97,13 +97,17 @@ function summary(ws, responses, contacts) {
 
 export async function POST(request) {
   const { EXPORT_PASSWORD, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
-  if (!EXPORT_PASSWORD || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-    return NextResponse.json({ error: "Configuration serveur incomplète." }, { status: 500 });
+  if (!EXPORT_PASSWORD) {
+    return NextResponse.json({ error: "EXPORT_PASSWORD absent : redéploie le site après l'avoir ajouté." }, { status: 500 });
   }
   const { password } = await request.json().catch(() => ({}));
   if (typeof password !== "string" || !crypto.timingSafeEqual(sha(password), sha(EXPORT_PASSWORD))) {
     await new Promise((r) => setTimeout(r, 1000)); // ralentit le brute force
     return NextResponse.json({ error: "Mot de passe incorrect." }, { status: 401 });
+  }
+  // Authentifié : on peut détailler la cause sans risque
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    return NextResponse.json({ error: "SUPABASE_URL ou SUPABASE_SERVICE_ROLE_KEY absent." }, { status: 500 });
   }
 
   try {
@@ -152,6 +156,6 @@ export async function POST(request) {
     });
   } catch (error) {
     console.error("Export error:", error?.message);
-    return NextResponse.json({ error: "Erreur serveur." }, { status: 500 });
+    return NextResponse.json({ error: `Échec de l'export (${error?.message})` }, { status: 500 });
   }
 }
